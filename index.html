@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RFID Attendance Prototype (Static)</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <h1>RFID Attendance Prototype</h1>
+    <div class="nav">
+      <button data-view="home">Home</button>
+      <button data-view="registrar">Registrar</button>
+      <button data-view="professor">Professor</button>
+      <button data-view="student">Student</button>
+      <button data-view="admin">Admin</button>
+      <button data-view="seats">Seat Reservation</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="home" class="view">
+    <h2>Overview</h2>
+    <p>This is a static, frontend-only prototype for your thesis. It simulates RFID USB readers (keyboard-emulating) by typing or pasting UIDs into the scan input. Data is stored locally in your browser (<code>localStorage</code>).</p>
+    <p>Seeded demo users: <strong>admin/admin</strong>, <strong>registrar/registrar</strong>, <strong>prof/prof</strong>, <strong>juan/juan</strong>.</p>
+    <div class="card">
+      <h3>Quick actions</h3>
+      <button id="btnSeed">Reset & Seed Demo Data</button>
+      <button id="btnDownloadAll">Download Full Data (JSON)</button>
+      <button id="btnClear">Clear All Data (localStorage)</button>
+    </div>
+  </section>
+
+  <section id="registrar" class="view" style="display:none">
+    <h2>Registrar — Register Student (auto seat)</h2>
+    <div class="card">
+      <form id="formRegister">
+        <label>RFID UID (card): <input id="reg_uid" required placeholder="e.g. CARD1001"></label>
+        <label>Student No: <input id="reg_stno" required placeholder="2025-0001"></label>
+        <label>Full Name: <input id="reg_name" required placeholder="Juan dela Cruz"></label>
+        <label>Section: <input id="reg_section" required placeholder="A"></label>
+        <div><button type="submit">Register & Assign Seat</button></div>
+      </form>
+      <pre id="reg_result"></pre>
+    </div>
+
+    <div class="card">
+      <h3>Students (local)</h3>
+      <div id="students_list"></div>
+    </div>
+  </section>
+
+  <section id="professor" class="view" style="display:none">
+    <h2>Professor — Tap In / Tap Out</h2>
+    <div class="card">
+      <label>Focus the field and tap your card on a keyboard-emulating USB reader, or paste UID:</label>
+      <input id="prof_scan" placeholder="Place USB reader here and tap card" autofocus/>
+      <label>Subject: <select id="prof_subject"></select></label>
+      <div class="actions"><button id="btnProfIn">Tap In</button><button id="btnProfOut">Tap Out</button></div>
+      <pre id="prof_log"></pre>
+    </div>
+    <div class="card">
+      <h3>Attendance Records</h3>
+      <div class="small-actions"><button id="btnExportCSV">Export Attendance CSV</button></div>
+      <div id="attendance_list"></div>
+    </div>
+  </section>
+
+  <section id="student" class="view" style="display:none">
+    <h2>Student Portal</h2>
+    <div class="card">
+      <label>Tap your card (or enter UID): <input id="stud_scan" placeholder="Tap or paste UID"/></label>
+      <div class="actions"><button id="btnStudView">View Attendance</button></div>
+      <div id="stud_info"></div>
+      <div id="stud_attendance"></div>
+      <h3>File Leave of Absence</h3>
+      <form id="formAbsence">
+        <input id="abs_uid" placeholder="Your UID (card)"/>
+        <select id="abs_reason"><option>Sickness</option><option>Family matters</option><option>Others</option></select>
+        <input id="abs_remarks" placeholder="Remarks (optional)"/>
+        <button type="submit">File Request</button>
+      </form>
+      <div id="abs_log"></div>
+    </div>
+  </section>
+
+  <section id="admin" class="view" style="display:none">
+    <h2>System Administration</h2>
+    <div class="card">
+      <h3>Adjust Seats / Create Room</h3>
+      <form id="formRoom">
+        <input id="room_name" placeholder="Room name e.g. Main Hall" required/>
+        <input id="room_capacity" type="number" min="1" value="20" required/>
+        <button type="submit">Create Room</button>
+      </form>
+      <div id="rooms_list"></div>
+    </div>
+    <div class="card">
+      <h3>Users (simulate login users)</h3>
+      <form id="formUser">
+        <input id="user_name" placeholder="username"/>
+        <input id="user_pass" placeholder="password"/>
+        <select id="user_role"><option>admin</option><option>registrar</option><option>professor</option><option>student</option></select>
+        <button type="submit">Create User</button>
+      </form>
+      <div id="users_list"></div>
+    </div>
+  </section>
+
+  <section id="seats" class="view" style="display:none">
+    <h2>Seat Reservation (Cinema style)</h2>
+    <div class="card">
+      <label>Select room: <select id="seat_room"></select></label>
+      <div id="seat_map" class="seat-map"></div>
+      <div class="small-actions"><button id="btnReserve">Reserve Selected Seat</button><button id="btnCancelRes">Cancel My Reservation</button></div>
+      <div id="reserve_msg"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="container footer">
+  <small>Prototype — data stays in browser localStorage. Philippine time fetched from worldtimeapi.org when needed.</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
